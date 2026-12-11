@@ -390,3 +390,46 @@
 @media (max-width: 760px) {
     .doc-action, .doc-action-wf { flex: 1 1 140px; }
 }
+
+/* ---------- AI assistant launcher (bottom right, plain console button) ---------- */
+.doc-assistant-launch {
+    position: fixed;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: rgba(7, 24, 46, 0.96);
+    color: #e0f2fe;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+.doc-assistant-launch:hover {
+    border-color: rgba(34, 211, 238, 0.8);
+    background: rgba(10, 32, 58, 0.98);
+}
+
+.doc-assistant-launch:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 2px;
+}
+
+.doc-assistant-launch-icon { display: block; color: #67e8f9; }
+
+.doc-assistant-launch-label { line-height: 1; }
+
+@media (max-width: 760px) {
+    .doc-assistant-launch {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        padding: 9px 14px;
+    }
+}
