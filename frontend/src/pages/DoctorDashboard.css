@@ -391,7 +391,7 @@
     .doc-action, .doc-action-wf { flex: 1 1 140px; }
 }
 
-/* ---------- AI assistant launcher (bottom right, plain console button) ---------- */
+/* ---------- AI assistant launcher (bottom right, plain white console button) ---------- */
 .doc-assistant-launch {
     position: fixed;
     right: 24px;
@@ -402,19 +402,19 @@
     gap: 9px;
     padding: 10px 16px;
     border-radius: 10px;
-    border: 1px solid rgba(34, 211, 238, 0.45);
-    background: rgba(7, 24, 46, 0.96);
-    color: #e0f2fe;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    background: #ffffff;
+    color: #06182c;
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.01em;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
 }
 
 .doc-assistant-launch:hover {
-    border-color: rgba(34, 211, 238, 0.8);
-    background: rgba(10, 32, 58, 0.98);
+    background: #eef4fb;
+    border-color: #ffffff;
 }
 
 .doc-assistant-launch:focus-visible {
@@ -422,7 +422,7 @@
     outline-offset: 2px;
 }
 
-.doc-assistant-launch-icon { display: block; color: #67e8f9; }
+.doc-assistant-launch-icon { display: block; color: #06182c; }
 
 .doc-assistant-launch-label { line-height: 1; }
 
