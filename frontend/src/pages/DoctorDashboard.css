@@ -391,7 +391,7 @@
     .doc-action, .doc-action-wf { flex: 1 1 140px; }
 }
 
-/* ---------- AI assistant launcher (bottom right, plain white console button) ---------- */
+/* ---------- AI assistant launcher (circular blue floating button, bottom right) ---------- */
 .doc-assistant-launch {
     position: fixed;
     right: 24px;
@@ -399,37 +399,62 @@
     z-index: 1200;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    background: #ffffff;
-    color: #06182c;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #0891b2 0%, #0284c7 100%);
+    color: #f0f9ff;
     cursor: pointer;
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.4),
+        0 0 28px rgba(2, 150, 205, 0.5),
+        inset 0 0 0 1px rgba(190, 240, 255, 0.22);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+/* small pale status dot at the top right of the circle */
+.doc-assistant-launch::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #eaf9ff;
+    box-shadow: 0 0 0 2px #07405f;
 }
 
 .doc-assistant-launch:hover {
-    background: #eef4fb;
-    border-color: #ffffff;
+    filter: brightness(1.08);
+    box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.5),
+        0 0 34px rgba(2, 160, 220, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.26);
 }
 
 .doc-assistant-launch:focus-visible {
     outline: 2px solid #67e8f9;
-    outline-offset: 2px;
+    outline-offset: 3px;
 }
 
-.doc-assistant-launch-icon { display: block; color: #06182c; }
+.doc-assistant-launch-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    color: #f0f9ff;
+    stroke-width: 2.6;
+}
 
-.doc-assistant-launch-label { line-height: 1; }
+/* icon-only circle: the text label stays in the markup but is not drawn */
+.doc-assistant-launch-label { display: none; }
 
 @media (max-width: 760px) {
     .doc-assistant-launch {
         right: 14px;
         bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        padding: 9px 14px;
     }
 }
