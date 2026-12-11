@@ -444,17 +444,6 @@ const DoctorDashboard = () => {
             className={doctorAlertLevel === 'high' ? 'critical-alert' : doctorAlertLevel === 'medium' ? 'high-risk-alert' : ''}
             syncRefreshKey={syncRefreshKey}
             onSyncStatusChange={handleSyncStatusChange}
-            syncExtraActions={(
-                <button
-                    type="button"
-                    className={`sync-btn is-assistant${isAssistantOpen ? ' is-active' : ''}`}
-                    onClick={() => setIsAssistantOpen((v) => !v)}
-                    aria-label="Toggle AI Health Assistant"
-                    aria-expanded={isAssistantOpen}
-                >
-                    {isAssistantOpen ? 'Close AI' : 'AI Assistant'}
-                </button>
-            )}
             topNavActions={(
                 <NotificationBell
                     notifications={notifications}
@@ -748,6 +737,40 @@ const DoctorDashboard = () => {
                     </aside>
                 </div>
             )}
+            {/* AI assistant launcher: fixed bottom right, same button language as the rest of the console */}
+            {!isAssistantOpen && (
+                <button
+                    type="button"
+                    className="doc-assistant-launch"
+                    onClick={() => setIsAssistantOpen(true)}
+                    aria-label="Open AI Health Assistant"
+                    aria-expanded={false}
+                >
+                    <svg
+                        className="doc-assistant-launch-icon"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="4" y="8.5" width="16" height="11.5" rx="3.5" />
+                        <path d="M12 8.5V5.2" />
+                        <circle cx="12" cy="3.9" r="1.3" fill="currentColor" stroke="none" />
+                        <circle cx="9.2" cy="13.4" r="1.35" fill="currentColor" stroke="none" />
+                        <circle cx="14.8" cy="13.4" r="1.35" fill="currentColor" stroke="none" />
+                        <path d="M9.6 16.9h4.8" />
+                        <path d="M2.6 12.4v3.6" />
+                        <path d="M21.4 12.4v3.6" />
+                    </svg>
+                    <span className="doc-assistant-launch-label">AI Assistant</span>
+                </button>
+            )}
+
         </DashboardLayout>
     );
 };
