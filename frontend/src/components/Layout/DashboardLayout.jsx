@@ -135,7 +135,10 @@ const DashboardLayout = ({ title, statusBadge, children, className = '', topNavA
                 </div>
             </nav>
 
-            <SmartSyncBar onSyncStatusChange={onSyncStatusChange} refreshKey={syncRefreshKey} extraActions={syncExtraActions} />
+            {/* The offline sync / connection bar is for the astronaut + admin views only; the doctor console runs without it. */}
+            {!isDoctor && (
+                <SmartSyncBar onSyncStatusChange={onSyncStatusChange} refreshKey={syncRefreshKey} extraActions={syncExtraActions} />
+            )}
 
             <main className={`main-content ${className}`}>
                 <div className="dashboard-grid">{children}</div>
