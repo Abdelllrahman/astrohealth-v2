@@ -1,0 +1,435 @@
+/* Doctor Dashboard layout.
+   Uses its own span classes (doc-col-*) on top of the shared 12-column .dashboard-grid so the
+   shared index.css grid rules are untouched. `1 / -1` always spans the whole explicit grid, which
+   avoids the implicit-column overflow that `span 12` causes on the 6-column tablet grid. */
+
+.doc-col-full { grid-column: 1 / -1; min-width: 0; }
+.doc-col-4 { grid-column: span 4; min-width: 0; }
+.doc-col-8 { grid-column: span 8; min-width: 0; }
+
+.doc-stack { display: flex; flex-direction: column; gap: 24px; }
+
+@media (max-width: 1200px) {
+    .doc-col-4,
+    .doc-col-8 { grid-column: 1 / -1; }
+}
+
+/* ---------- overview strip ---------- */
+.doc-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 24px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    border: 1px solid rgba(34, 211, 238, 0.36);
+    background: linear-gradient(165deg, rgba(7, 24, 46, 0.94), rgba(4, 13, 27, 0.96));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), 0 0 18px rgba(34, 211, 238, 0.07);
+}
+
+.doc-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #22d3ee;
+}
+
+.doc-overview h2 { margin: 0; color: #f0f9ff; font-size: clamp(1.25rem, 2.4vw, 1.7rem); letter-spacing: -0.01em; }
+.doc-overview p { margin: 6px 0 0; color: #a9bdd3; font-size: 0.9rem; }
+
+.doc-overview-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(148px, auto));
+    align-items: stretch;
+    gap: 12px;
+}
+
+.doc-chip,
+.doc-select {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 148px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    background: rgba(4, 15, 30, 0.72);
+}
+
+.doc-chip em,
+.doc-select em {
+    font-style: normal;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7f95ad;
+}
+
+.doc-chip strong { font-size: 0.95rem; color: #e0f2fe; font-variant-numeric: tabular-nums; }
+.doc-chip.is-ok strong { color: #4ade80; }
+.doc-chip.is-medium { border-color: rgba(251, 191, 36, 0.6); }
+.doc-chip.is-medium strong { color: #fcd34d; }
+.doc-chip.is-high { border-color: rgba(248, 113, 113, 0.7); background: rgba(239, 68, 68, 0.12); }
+.doc-chip.is-high strong { color: #fca5a5; }
+
+.doc-select { min-width: 190px; border-color: rgba(34, 211, 238, 0.55); }
+
+.doc-select select {
+    appearance: auto;
+    padding: 2px 0;
+    border: 0 !important;
+    background: transparent !important;
+    color: #f0f9ff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+}
+
+.doc-select select option { background: #0f172a; color: #fff; }
+.doc-select:focus-within { box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.45); }
+
+/* ---------- section headers ---------- */
+.doc-section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.doc-section-index {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #67e8f9;
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    font-variant-numeric: tabular-nums;
+}
+
+.doc-section-text h3 {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e0f2fe;
+}
+
+.doc-section-text p { margin: 3px 0 0; font-size: 0.74rem; color: #8da2b8; }
+
+.doc-section-line {
+    flex: 1 1 auto;
+    height: 1px;
+    min-width: 24px;
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.55), transparent);
+}
+
+/* ---------- states / charts ---------- */
+.doc-state {
+    padding: 44px 24px;
+    text-align: center;
+    color: #a9bdd3;
+    border-radius: 14px;
+    border: 1px dashed rgba(34, 211, 238, 0.35);
+    background: rgba(4, 15, 30, 0.5);
+}
+
+.doc-state.is-error {
+    text-align: left;
+    padding: 24px;
+    color: #fca5a5;
+    border-style: solid;
+    border-color: rgba(220, 38, 38, 0.4);
+    background: rgba(220, 38, 38, 0.1);
+}
+
+.doc-chart-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.doc-chart { height: 250px; position: relative; }
+
+@media (max-width: 1040px) {
+    .doc-overview-controls {
+        grid-template-columns: repeat(2, minmax(150px, 1fr));
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .doc-chart-pair { grid-template-columns: minmax(0, 1fr); }
+    .doc-overview { padding: 16px; }
+    .doc-overview-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+    .doc-chip, .doc-select { min-width: 0; }
+    .doc-section-line { display: none; }
+}
+
+@media (max-width: 480px) {
+    .doc-overview-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- launchers (AI assistant / workflow demo) live in the overview strip, not floating over content ---------- */
+.doc-action-wf { display: flex; min-width: 170px; }
+.doc-action-wf > div { width: 100%; }
+
+.doc-action {
+    min-width: 140px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(52, 211, 153, 0.6);
+    background: linear-gradient(135deg, #047857, #059669);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+.doc-action:hover { filter: brightness(1.1); }
+
+.doc-section-toggle {
+    flex: 0 0 auto;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(34, 211, 238, 0.38);
+    background: rgba(14, 116, 144, 0.2);
+    color: #7dd3fc;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.doc-section-toggle:hover {
+    background: rgba(34, 211, 238, 0.24);
+    border-color: rgba(34, 211, 238, 0.75);
+}
+
+/* ---------- AI Assistant Slide-Over Drawer ---------- */
+.doc-assistant-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1150;
+    background: rgba(2, 8, 20, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.doc-assistant-drawer {
+    width: min(460px, 100vw);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #050f1e;
+    border-left: 1px solid rgba(52, 211, 153, 0.45);
+    box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+    animation: docDrawerIn 0.2s ease-out;
+}
+
+@keyframes docDrawerIn {
+    from { transform: translateX(28px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.doc-assistant-head {
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(52, 211, 153, 0.35);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.doc-assistant-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+}
+
+.doc-assistant-sub {
+    font-size: 0.72rem;
+    color: #a7f3d0;
+    margin-top: 2px;
+}
+
+.doc-assistant-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.doc-assistant-clear {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.doc-assistant-clear:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.doc-assistant-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(167, 243, 208, 0.35);
+    background: rgba(4, 15, 30, 0.45);
+    color: #ecfdf5;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.doc-assistant-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.doc-assistant-empty {
+    margin: auto;
+    text-align: center;
+    color: #a9bdd3;
+    max-width: 280px;
+}
+
+.doc-assistant-msg {
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    overflow-wrap: anywhere;
+}
+
+.doc-assistant-msg.is-doctor {
+    align-self: flex-end;
+    max-width: 85%;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.doc-assistant-msg.is-ai {
+    align-self: stretch;
+    background: #0a2440;
+    color: #e0f2fe;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.doc-assistant-msg-meta {
+    font-size: 0.65rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    opacity: 0.75;
+    text-transform: uppercase;
+}
+
+.doc-assistant-form-wrap {
+    padding: 14px 16px;
+    background: #071a30;
+    border-top: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.doc-assistant-form {
+    display: flex;
+    gap: 8px;
+}
+
+.doc-assistant-input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 0;
+}
+
+.doc-assistant-send {
+    padding: 10px 16px;
+    background: #059669;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.doc-assistant-send:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (max-width: 760px) {
+    .doc-action, .doc-action-wf { flex: 1 1 140px; }
+}
+
+/* ---------- AI assistant launcher (bottom right, plain console button) ---------- */
+.doc-assistant-launch {
+    position: fixed;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: rgba(7, 24, 46, 0.96);
+    color: #e0f2fe;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+.doc-assistant-launch:hover {
+    border-color: rgba(34, 211, 238, 0.8);
+    background: rgba(10, 32, 58, 0.98);
+}
+
+.doc-assistant-launch:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 2px;
+}
+
+.doc-assistant-launch-icon { display: block; color: #67e8f9; }
+
+.doc-assistant-launch-label { line-height: 1; }
+
+@media (max-width: 760px) {
+    .doc-assistant-launch {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        padding: 9px 14px;
+    }
+}
